@@ -1,0 +1,1 @@
+The Google Apps Script response collector.
