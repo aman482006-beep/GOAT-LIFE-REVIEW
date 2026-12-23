@@ -1,45 +1,56 @@
-# GOAT Life — Breakfast Alter-Ego Quiz
+# GOAT Life — Typeform-inspired Breakfast Quiz
 
-Responsive, phone-first HTML5 quiz with original animated cartoon characters, shareable PNG result posters, and an optional Google Sheets collector.
+A mobile-first, one-question-at-a-time personality quiz. Customers scan the package QR, tap through seven multiple-choice questions, scratch a gold card to reveal their GOAT character, then share a minimal result poster.
 
-## Files
-- `index.html`: main website. No framework, build command or dependencies needed.
-- `site/index.html`: identical copy for static hosts that expect a publish folder.
-- `Code.gs`: Google Apps Script response collector.
+## Included
+- `index.html`: complete self-contained website. No framework, npm install or build command.
+- `site/index.html`: same page for static hosts publishing the `site` folder.
+- `Code.gs`: Google Apps Script collector for anonymous responses.
 
-## Google Sheets setup
+## Interaction and design
+- Typeform-inspired single-question flow with automatic advance on answer selection.
+- Animated wave movement, a progress line and a Back action.
+- Large touch targets on mobile; two-column choices on wider screens.
+- Gold scratch-to-reveal card using pointer events, so it works with touch and mouse. An accessible “reveal now” action is also available.
+- Minimal result screen: character name and illustration only.
+- Share/download exports a 4:5 PNG poster with the GOAT Life mark, character name and illustration.
+- Original mascot SVG illustrations are embedded in the page, keeping it self-contained and crisp at any size.
+- Reduced-motion preferences are respected.
+
+## Mascots
+1. Protein Pehelwan — a gym-loving buffalo pehelwan.
+2. Gut-Check Guru — a label-detective owl with a magnifying glass.
+3. Filmy Foodie — a dramatic, food-loving peacock.
+4. Deadline Don — a sleepy student sloth with an alarm and backpack.
+5. Routine Raja — a calm, crowned tortoise with a morning bowl.
+
+These are original fictional mascots, not celebrity likenesses or film characters.
+
+## Connect Google Sheets
 1. Create a Google Sheet.
 2. Open **Extensions → Apps Script**.
-3. Paste the contents of `Code.gs` and save.
-4. Select **Deploy → New deployment → Web app**.
-5. Set **Execute as: Me** and access to **Anyone**, then deploy and authorize.
+3. Paste `Code.gs` and save.
+4. Choose **Deploy → New deployment → Web app**.
+5. Set **Execute as: Me** and access to **Anyone**, deploy and authorize.
 6. Copy the URL ending in `/exec`.
-7. Replace `PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE` in both `index.html` and `site/index.html` with the deployed URL.
-8. Commit the updated files and complete a test quiz. Verify one row appears in the `Responses` sheet tab.
+7. Replace `PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE` in both `index.html` and `site/index.html`.
+8. Complete a test quiz and confirm a new row appears in the `Responses` tab.
 
-The first response creates the `Responses` tab and column headers. The static site uses JSONP to call Apps Script without a separate backend. Until the URL is configured, the quiz runs in demo mode and does not collect data.
+The first response creates the `Responses` sheet and header row. Until the endpoint URL is configured, the quiz runs in demo mode and no responses are collected.
 
-## GitHub Pages
-In repository **Settings → Pages**, select **Deploy from a branch**, select `main` and `/(root)`, then save. The root `index.html` is the page entry point.
+## Publish on GitHub Pages
+In repository **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/(root)`, then save. The root `index.html` is the entry point.
 
-## Netlify
-For manual Netlify Drop, unzip the project and drag the `site` folder into Netlify Drop. To publish updates, drag the updated `site` folder into the same Netlify project.
-
-## Brand styling
-The quiz now follows the supplied GOAT Life website reference: cool light-grey page background, royal/navy blue, bright yellow, black typography and a restrained coral accent. The header wordmark recreates the visible GOAT / yellow-O / LIFE lockup typographically instead of embedding the low-resolution screenshot crop.
-
-## Phone-first design
-- One full-width answer per row on phones, with large tap targets.
-- Compact sticky quiz progress while scrolling.
-- Welcome and result screens stack vertically on narrow screens.
-- Tablet layouts use two columns; desktop gets a wider two-column composition.
-- iPhone safe-area spacing and reduced-motion support are included.
-- Result posters can be shared through the native share sheet or downloaded as PNG.
+## Publish on Netlify
+Upload the `site` folder using Netlify Drop. For updates, upload the updated `site` folder to the same Netlify site.
 
 ## Data collected
-Timestamp, selected flavour, frequency, usual liquid amount, self-selected goal, occasion, morning style, reorder intention, generated character, source tag and app version. No name, phone number, email address or free-text answer is requested.
+Timestamp, flavour, frequency, usual liquid amount, goal, occasion, morning style, reorder intention, assigned character, source tag and app version. No name, phone number, email address or free-text response is requested. The liquid-volume question records existing behaviour; it is not product-preparation advice.
 
-The liquid-volume question records existing customer behaviour; it is not product-preparation advice. Character categories are entertainment, not health assessments.
-
-## Character artwork
-All five character illustrations are original vector artwork with lightweight animation. They evoke broad Bollywood-poster energy without using specific actors, movie stills, copyrighted characters or unlicensed GIFs. Obtain brand approval before using on commercial product packaging.
+## Before printing QR codes
+- Configure the Apps Script URL.
+- Test the full quiz on Android and iPhone.
+- Scratch the reveal on touch and desktop devices.
+- Verify one spreadsheet row per completed quiz.
+- Test PNG saving and the native share sheet.
+- Test the final published URL on a printed QR sample.
