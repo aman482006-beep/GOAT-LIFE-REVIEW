@@ -25,6 +25,9 @@ In repository **Settings → Pages**, select **Deploy from a branch**, select `m
 ## Netlify
 For manual Netlify Drop, unzip the project and drag the `site` folder into Netlify Drop. To publish updates, drag the updated `site` folder into the same Netlify project.
 
+## Brand styling
+The quiz now follows the supplied GOAT Life website reference: cool light-grey page background, royal/navy blue, bright yellow, black typography and a restrained coral accent. The header wordmark recreates the visible GOAT / yellow-O / LIFE lockup typographically instead of embedding the low-resolution screenshot crop.
+
 ## Phone-first design
 - One full-width answer per row on phones, with large tap targets.
 - Compact sticky quiz progress while scrolling.

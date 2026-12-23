@@ -150,15 +150,64 @@ button:focus-visible{outline:3px solid #756cff;outline-offset:3px}
  .footer span{max-width:70%}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* GOAT Life brand system — sampled from the supplied website reference */
+:root{
+ --ink:#111217;--cream:#e7eaf0;--paper:#ffffff;--pink:#e54850;--orange:#ffbd2b;
+ --teal:#2b4499;--blue:#2b4499;--lime:#ffcf42;--muted:#5e6680;
+ --line:rgba(43,68,153,.18);--shadow:0 18px 52px rgba(24,37,83,.13);
+}
+body{
+ background:
+  radial-gradient(circle at 8% 6%,rgba(255,189,43,.20),transparent 22rem),
+  radial-gradient(circle at 94% 24%,rgba(43,68,153,.10),transparent 25rem),
+  var(--cream);
+}
+.brand-lockup{display:flex;align-items:flex-end;gap:4px;font-family:'Bungee',Impact,sans-serif;letter-spacing:0}
+.brand-lockup .brand-word{display:inline-flex;align-items:center;font-family:'Bungee',Impact,sans-serif;font-size:27px;line-height:.9;letter-spacing:-.105em;color:#111217}
+.brand-lockup .brand-o{color:#ffbd2b;display:inline-block;transform:rotate(-7deg);text-shadow:1px 1px 0 #111217}
+.brand-lockup .brand-sub{font:900 9px/1 'DM Sans',sans-serif;letter-spacing:.22em;color:#2b4499;margin:0 0 1px 3px}
+.top-note{color:#2b4499}
+.welcome,.quiz-panel,.result-panel{background:#fff;border:1px solid #d6dce8;box-shadow:var(--shadow)}
+.welcome:before,.result-panel:before{border-color:rgba(43,68,153,.18)}
+.eyebrow{color:#2b4499}
+.eyebrow:before{background:#ffbd2b}
+.welcome h1 em{color:#2b4499;text-decoration-color:#ffbd2b}
+.intro,.question-sub,.result-desc{color:#586078}
+.primary-btn{background:#ffbd2b;color:#111217;border:2px solid #111217;box-shadow:5px 5px 0 #2b4499}
+.primary-btn:hover{box-shadow:7px 7px 0 #e54850}
+.secondary-btn{background:#e7eaf0;color:#111217;border:1px solid rgba(43,68,153,.30)}
+.secondary-btn:hover{background:#dce2f0}
+.choice{border-color:#d8deeb;background:#fff}
+.choice:hover{border-color:#2b4499;box-shadow:0 7px 0 rgba(43,68,153,.12)}
+.choice-emoji{background:#fff4d7}
+.progress-track{background:#e7eaf0}
+.progress-fill{background:linear-gradient(90deg,#ffbd2b,#e54850,#2b4499)}
+.art-disc{background:#ffbd2b}
+.sunburst{background:repeating-conic-gradient(from 3deg,rgba(255,189,43,.9) 0 8deg,rgba(43,68,153,.12) 8deg 16deg)}
+.sticker{background:#2b4499;color:#ffcf42;border-color:#111217;box-shadow:4px 5px 0 #ffbd2b}
+.float-chip{border-color:#111217;box-shadow:3px 4px 0 #2b4499;color:#111217}
+.chip-one{background:#ffbd2b}.chip-two{background:#2b4499;color:#fff}
+.result-tag{background:#ffbd2b;border-color:#111217;color:#111217}
+.result-line{color:#2b4499}
+.result-flair,.answer-recap span{background:#e7eaf0;color:#24346b}
+.quiz-bottom{border-color:#e2e6ef}
+.tap-hint,.step-count,.quiet-btn{color:#68708a}
+.footer{color:#5d6680}
+@media(max-width:640px){
+ .brand-lockup .brand-word{font-size:25px}
+ .brand-lockup .brand-sub{font-size:8px}
+}
+
 </style>
 </head>
 <body>
 <div class="site-shell">
-<header class="topbar"><div class="brand"><span class="brand-mark">G</span><span>GOAT LIFE</span></div><div class="top-note">The breakfast personality test</div></header>
+<header class="topbar"><div class="brand brand-lockup" aria-label="GOAT Life"><span class="brand-word" aria-hidden="true"><span>G</span><span class="brand-o">O</span><span>AT</span></span><span class="brand-sub">LIFE</span></div><div class="top-note">The breakfast personality test</div></header>
 <main id="app" aria-live="polite"></main>
 <footer class="footer"><span>MADE FOR YOUR MORNING MAIN-CHARACTER MOMENT.</span><a href="https://goatlife.co.in/" target="_blank" rel="noopener">GOAT LIFE ↗</a></footer>
 </div>
-<div id="toast" class="toast" role="status" aria-live="polite" style="display:none;position:fixed;z-index:10;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#24152f;color:white;padding:12px 16px;border-radius:13px;font-size:12px;box-shadow:0 8px 28px #24152f33;max-width:calc(100% - 30px);text-align:center"></div>
+<div id="toast" class="toast" role="status" aria-live="polite" style="display:none;position:fixed;z-index:10;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#111217;color:white;padding:12px 16px;border-radius:13px;font-size:12px;box-shadow:0 8px 28px #24152f33;max-width:calc(100% - 30px);text-align:center"></div>
 <script>
 'use strict';
 const SHEETS_ENDPOINT = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
@@ -173,23 +222,23 @@ const questions = [
  {id:"reorder",step:"THE SEQUEL",title:"Would you order this flavour again?",sub:"This is the useful bit. Your honest answer helps the team improve.",options:[["Absolutely. Add it to the list.","❤️","A definite yes"],["Probably — I'm leaning yes.","👍","More yes than maybe"],["Maybe. Depends on the day.","🤔","Still deciding"],["Probably not this flavour.","👋","Not my match"]]}
 ];
 const characters = {
- pehelwan:{id:"pehelwan",name:"PROTEIN PEHELWAN",line:"Dumbbells first. Drama later.",desc:"Your life has a training montage. You like a plan, you show up for your goals, and breakfast has a supporting role in the grind.",badge:"THE TRAINING-ARC LEGEND",color:"#ffb342",shirt:"#e95b78",emoji:"💪"},
- gut:{id:"gut",name:"GUT-CHECK GURU",line:"The label detective has entered the chat.",desc:"You ask questions, notice the details and care about what goes into your day. Your superpower is being curious, not blindly following trends.",badge:"THE INGREDIENT INSPECTOR",color:"#9ce0ae",shirt:"#238d77",emoji:"🌿"},
- foodie:{id:"foodie",name:"FILMY FOODIE",line:"Entry cinematic. Breakfast dramatic.",desc:"You believe flavour deserves a close-up. You know what you like, you enjoy the little things, and bland is simply not in your script.",badge:"THE MASALA MAIN CHARACTER",color:"#ff91a7",shirt:"#6544a4",emoji:"😎"},
- deadline:{id:"deadline",name:"DEADLINE DON",line:"Five minutes late. Still fed.",desc:"Your calendar has more plot twists than a thriller. You need the day to move, and you appreciate anything that makes the morning less chaotic.",badge:"THE CHAOS COORDINATOR",color:"#9da7ff",shirt:"#314c9b",emoji:"⏰"},
- routine:{id:"routine",name:"ROUTINE RAJA",line:"Consistency is your plot twist.",desc:"You like small habits that add up. No dramatic reinvention required — just a routine you can actually repeat.",badge:"THE EVERYDAY MVP",color:"#f3d978",shirt:"#c16a34",emoji:"👑"}
+ pehelwan:{id:"pehelwan",name:"PROTEIN PEHELWAN",line:"Dumbbells first. Drama later.",desc:"Your life has a training montage. You like a plan, you show up for your goals, and breakfast has a supporting role in the grind.",badge:"THE TRAINING-ARC LEGEND",color:"#ffbd2b",shirt:"#2b4499",emoji:"💪"},
+ gut:{id:"gut",name:"GUT-CHECK GURU",line:"The label detective has entered the chat.",desc:"You ask questions, notice the details and care about what goes into your day. Your superpower is being curious, not blindly following trends.",badge:"THE INGREDIENT INSPECTOR",color:"#dce3f5",shirt:"#2b4499",emoji:"🌿"},
+ foodie:{id:"foodie",name:"FILMY FOODIE",line:"Entry cinematic. Breakfast dramatic.",desc:"You believe flavour deserves a close-up. You know what you like, you enjoy the little things, and bland is simply not in your script.",badge:"THE MASALA MAIN CHARACTER",color:"#ffcf42",shirt:"#e54850",emoji:"😎"},
+ deadline:{id:"deadline",name:"DEADLINE DON",line:"Five minutes late. Still fed.",desc:"Your calendar has more plot twists than a thriller. You need the day to move, and you appreciate anything that makes the morning less chaotic.",badge:"THE CHAOS COORDINATOR",color:"#2b4499",shirt:"#111217",emoji:"⏰"},
+ routine:{id:"routine",name:"ROUTINE RAJA",line:"Consistency is your plot twist.",desc:"You like small habits that add up. No dramatic reinvention required — just a routine you can actually repeat.",badge:"THE EVERYDAY MVP",color:"#e7eaf0",shirt:"#2b4499",emoji:"👑"}
 };
 const app=document.getElementById('app'),toast=document.getElementById('toast');
 let step=-1,answers={},selectedCharacter=null,submitState="idle";
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function showToast(message){toast.textContent=message;toast.style.display="block";clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.style.display="none",2600);}
 function characterSvg(id){
- const c=characters[id]||characters.foodie,ink="#24152f";
+ const c=characters[id]||characters.foodie,ink="#111217";
  let prop="";
  if(id==="pehelwan")prop='<path d="M48 170 Q12 145 27 122 Q39 110 54 142 M192 142 Q207 110 219 122 Q234 145 198 170" fill="none" stroke="#d98a4b" stroke-width="17" stroke-linecap="round"/><path d="M75 132 Q120 155 165 132 L185 225 H55Z" fill="'+c.shirt+'" stroke="'+ink+'" stroke-width="5"/><path d="M95 148 L120 164 L145 148" fill="none" stroke="#ffcf77" stroke-width="5"/>';
- if(id==="gut")prop='<path d="M68 128 Q120 151 172 128 L193 222 H47Z" fill="#238d77" stroke="'+ink+'" stroke-width="5"/><circle cx="184" cy="103" r="23" fill="none" stroke="'+ink+'" stroke-width="7"/><path d="M199 120 L218 142" stroke="'+ink+'" stroke-width="8" stroke-linecap="round"/>';
+ if(id==="gut")prop='<path d="M68 128 Q120 151 172 128 L193 222 H47Z" fill="#2b4499" stroke="'+ink+'" stroke-width="5"/><circle cx="184" cy="103" r="23" fill="none" stroke="'+ink+'" stroke-width="7"/><path d="M199 120 L218 142" stroke="'+ink+'" stroke-width="8" stroke-linecap="round"/>';
  if(id==="foodie")prop='<path d="M76 130 Q120 153 164 130 L183 220 H57Z" fill="'+c.shirt+'" stroke="'+ink+'" stroke-width="5"/><rect x="76" y="78" width="40" height="20" rx="8" fill="'+ink+'"/><rect x="124" y="78" width="40" height="20" rx="8" fill="'+ink+'"/><path d="M116 87 H124" stroke="'+ink+'" stroke-width="6"/>';
- if(id==="deadline")prop='<path d="M77 130 Q120 151 163 130 L181 220 H59Z" fill="'+c.shirt+'" stroke="'+ink+'" stroke-width="5"/><circle cx="190" cy="52" r="25" fill="#ffb342" stroke="'+ink+'" stroke-width="5"/><path d="M190 37 V53 L202 60" fill="none" stroke="'+ink+'" stroke-width="5" stroke-linecap="round"/>';
+ if(id==="deadline")prop='<path d="M77 130 Q120 151 163 130 L181 220 H59Z" fill="'+c.shirt+'" stroke="'+ink+'" stroke-width="5"/><circle cx="190" cy="52" r="25" fill="#ffbd2b" stroke="'+ink+'" stroke-width="5"/><path d="M190 37 V53 L202 60" fill="none" stroke="'+ink+'" stroke-width="5" stroke-linecap="round"/>';
  if(id==="routine")prop='<path d="M76 130 Q120 151 164 130 L183 220 H57Z" fill="'+c.shirt+'" stroke="'+ink+'" stroke-width="5"/><path d="M94 36 L102 17 L120 31 L138 17 L146 36" fill="#ffb342" stroke="'+ink+'" stroke-width="5" stroke-linejoin="round"/>';
  const eyes=id==="foodie"?'<path d="M82 91 h32 M126 91 h32" stroke="'+ink+'" stroke-width="5"/>':'<circle cx="98" cy="94" r="5" fill="'+ink+'"/><circle cx="142" cy="94" r="5" fill="'+ink+'"/>';
  const moustache=id==="pehelwan"||id==="routine"?'<path d="M100 118 Q112 107 120 116 Q128 107 140 118 Q131 132 120 124 Q109 132 100 118" fill="'+ink+'"/>':"";
@@ -266,15 +315,15 @@ function makePoster(){
  return new Promise((resolve,reject)=>{
   const c=selectedCharacter,canvas=document.createElement("canvas");canvas.width=1080;canvas.height=1350;
   const ctx=canvas.getContext("2d");if(!ctx){reject(new Error("Canvas unavailable"));return;}
-  ctx.fillStyle="#fff5e6";ctx.fillRect(0,0,1080,1350);
-  const grad=ctx.createRadialGradient(835,300,80,835,300,850);grad.addColorStop(0,c.color);grad.addColorStop(1,"#fff5e6");ctx.globalAlpha=.55;ctx.fillStyle=grad;ctx.fillRect(0,0,1080,1350);ctx.globalAlpha=1;
-  for(let y=35;y<1320;y+=34){for(let x=35;x<1050;x+=34){ctx.fillStyle="rgba(36,21,47,.055)";ctx.beginPath();ctx.arc(x,y,2.2,0,Math.PI*2);ctx.fill();}}
-  ctx.save();ctx.translate(540,320);for(let i=0;i<28;i++){ctx.rotate(Math.PI*2/28);ctx.fillStyle=i%2?"rgba(255,179,66,.28)":"rgba(255,102,133,.19)";ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(650,-28);ctx.lineTo(650,28);ctx.closePath();ctx.fill();}ctx.restore();
-  roundRect(ctx,48,48,984,1254,42,"rgba(255,250,242,.86)","#24152f");
-  ctx.textAlign="center";ctx.fillStyle="#24152f";ctx.font="900 34px Arial";ctx.fillText("GOAT LIFE",540,125);
-  ctx.fillStyle="#a14d65";ctx.font="800 20px Arial";ctx.fillText("YOUR BREAKFAST ALTER EGO",540,174);
-  ctx.fillStyle=c.color;ctx.beginPath();ctx.arc(540,485,230,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#24152f";ctx.lineWidth=12;ctx.stroke();
-  const img=new Image();img.onload=()=>{ctx.drawImage(img,340,285,400,400);ctx.fillStyle="#24152f";ctx.font="900 56px Arial";ctx.fillText(c.name,540,835);ctx.fillStyle="#d74f73";ctx.font="italic 700 31px Georgia";wrapText(ctx,"“"+c.line+"”",540,930,850,43,2);ctx.fillStyle="#75697b";ctx.font="600 24px Arial";ctx.fillText("7 taps. One very filmi result.",540,1100);roundRect(ctx,295,1150,490,82,24,"#24152f");ctx.fillStyle="#fff";ctx.font="800 23px Arial";ctx.fillText("TAKE THE QUIZ  ·  GOATLIFE.CO.IN",540,1202);canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("Poster export failed")),"image/png");};
+  ctx.fillStyle="#e7eaf0";ctx.fillRect(0,0,1080,1350);
+  const grad=ctx.createRadialGradient(835,300,80,835,300,850);grad.addColorStop(0,c.color);grad.addColorStop(1,"#e7eaf0");ctx.globalAlpha=.55;ctx.fillStyle=grad;ctx.fillRect(0,0,1080,1350);ctx.globalAlpha=1;
+  for(let y=35;y<1320;y+=34){for(let x=35;x<1050;x+=34){ctx.fillStyle="rgba(17,18,23,.055)";ctx.beginPath();ctx.arc(x,y,2.2,0,Math.PI*2);ctx.fill();}}
+  ctx.save();ctx.translate(540,320);for(let i=0;i<28;i++){ctx.rotate(Math.PI*2/28);ctx.fillStyle=i%2?"rgba(255,189,43,.28)":"rgba(43,68,153,.16)";ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(650,-28);ctx.lineTo(650,28);ctx.closePath();ctx.fill();}ctx.restore();
+  roundRect(ctx,48,48,984,1254,42,"rgba(255,255,255,.92)","#2b4499");
+  ctx.textAlign="center";ctx.fillStyle="#111217";ctx.font="900 34px Arial";ctx.fillText("GOAT LIFE",540,125);
+  ctx.fillStyle="#2b4499";ctx.font="800 20px Arial";ctx.fillText("YOUR BREAKFAST ALTER EGO",540,174);
+  ctx.fillStyle=c.color;ctx.beginPath();ctx.arc(540,485,230,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#111217";ctx.lineWidth=12;ctx.stroke();
+  const img=new Image();img.onload=()=>{ctx.drawImage(img,340,285,400,400);ctx.fillStyle="#24152f";ctx.font="900 56px Arial";ctx.fillText(c.name,540,835);ctx.fillStyle="#d74f73";ctx.font="italic 700 31px Georgia";wrapText(ctx,"“"+c.line+"”",540,930,850,43,2);ctx.fillStyle="#75697b";ctx.font="600 24px Arial";ctx.fillText("7 taps. One very filmi result.",540,1100);roundRect(ctx,295,1150,490,82,24,"#ffbd2b");ctx.fillStyle="#111217";ctx.font="800 23px Arial";ctx.fillText("TAKE THE QUIZ  ·  GOATLIFE.CO.IN",540,1202);canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("Poster export failed")),"image/png");};
   img.onerror=()=>reject(new Error("Character artwork failed"));img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(characterSvg(c.id));
  });
 }
