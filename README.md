@@ -54,3 +54,20 @@ Timestamp, flavour, frequency, usual liquid amount, goal, occasion, morning styl
 - Verify one spreadsheet row per completed quiz.
 - Test PNG saving and the native share sheet.
 - Test the final published URL on a printed QR sample.
+
+
+## Flavour cards and brand theme (v2.1.0)
+- Restores the earlier GOAT Life website palette: light grey, royal blue, bright yellow, black and coral.
+- Header uses the official GOAT Life logo image served from the brand's Shopify CDN, with a compact text fallback.
+- Flavour selection uses six square product-photo cards: Mango Madness, Mocha Marvel, Choco-Nut Crunch, Almond Kulfi, Brownie Fudge and Tiramisu.
+- Product photos are hotlinked from the official GOAT Life Shopify CDN. An image fallback appears if the CDN blocks an image request.
+- Phone layout uses two columns; tablet and desktop use three columns. Images use square card crops and names remain visible.
+- The scratch card and five original illustrated characters remain in the reveal and share poster.
+
+Official product pages used for flavour imagery:
+- https://goatlife.co.in/products/mango-madness-high-protein-oats
+- https://goatlife.co.in/products/mocha-marvel-high-protein-oats
+- https://goatlife.co.in/products/choco-nut-crunch-high-protein-oats
+- https://goatlife.co.in/products/almond-kulfi-high-protein-oats
+- https://goatlife.co.in/products/brownie-fudge-high-protein-oats-pack-of-5
+- https://goatlife.co.in/products/tiramisu
