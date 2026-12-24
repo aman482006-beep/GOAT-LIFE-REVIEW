@@ -20,7 +20,3 @@ Each card follows the supplied reference: light blue-grey background, navy round
 - Netlify Drop: upload the `site` folder.
 
 The previous GOAT Life theme, seven-question flow, six official flavour product cards, scratch interaction and Google Sheets schema are preserved.
-
-
-## Image-only opening screen (v2.5.1)
-The landing screen now displays only the supplied GOAT Life oats creative, full-screen and without extra headline, navigation, logo bar, progress bar, or CTA text. The full image is the tap target and starts the quiz. The image asset is at `assets/goat-oats-entry.webp` for root hosting and `site/assets/goat-oats-entry.webp` for Netlify Drop. The rest of the quiz, flavour cards, scratch reveal, character cards and sharing flow are unchanged.
