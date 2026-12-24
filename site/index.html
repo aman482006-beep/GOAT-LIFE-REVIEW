@@ -214,6 +214,22 @@ html,body{background:var(--cream);color:var(--ink)}
  .persona-halo span{width:112px;height:28px}
 }
 
+
+/* Image-only GOAT oats entry screen */
+body.oats-entry{min-height:100svh;background:#e7eaf0;overflow:hidden}
+body.oats-entry .app-shell{width:100%;max-width:none;min-height:100svh;height:100svh;padding:0;margin:0;overflow:hidden}
+body.oats-entry .topbar,
+body.oats-entry .top-rule,
+body.oats-entry .footer-note,
+body.oats-entry .wave{display:none!important}
+body.oats-entry main{width:100%;height:100svh;min-height:100svh;padding:0;margin:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+body.oats-entry #app{width:100%;height:100%;min-height:100%;display:flex;align-items:center;justify-content:center}
+body.oats-entry .oats-entry-screen{width:100%;max-width:none;height:100%;min-height:100%;margin:0;padding:0;display:flex;align-items:center;justify-content:center;animation:none}
+.oats-entry-button{display:flex;width:100%;height:100%;min-height:100%;padding:0;margin:0;border:0;border-radius:0;background:#e7eaf0;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.oats-entry-button:focus-visible{outline:4px solid #2b4499;outline-offset:-8px}
+.oats-entry-button img{display:block;width:100%;height:100%;object-fit:contain;object-position:center center;user-select:none;-webkit-user-drag:none}
+@media(prefers-reduced-motion:reduce){.oats-entry-button img{transition:none}}
+
 </style>
 </head>
 <body>
@@ -231,7 +247,7 @@ html,body{background:var(--cream);color:var(--ink)}
 <script>
 'use strict';
 const SHEETS_ENDPOINT="PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
-const APP_VERSION='2.5.0';
+const APP_VERSION='2.5.1';
 const questions=[
 {id:'flavour',section:'THE TASTE TEST',title:'Which GOAT flavour is yours?',sub:'Pick the pack you actually ordered. We want your real favourite.',options:[['Mango Madness','🥭'],['Mocha Marvel','☕'],['Choco-Nut Crunch','🍫'],['Almond Kulfi','🍨'],['Brownie Fudge','🍰'],['Tiramisu','☕']]},
 {id:'frequency',section:'THE ROUTINE CHECK',title:'How often is GOAT in your routine?',sub:'No ideal-week answers. Real life only.',options:[['Every day','☀️'],['4–6 days a week','⚡'],['2–3 days a week','🗓️'],['Once in a while','🌤️'],['First time trying it','🌱']]},
@@ -331,8 +347,9 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function showToast(s){toast.textContent=s;toast.style.opacity='1';clearTimeout(showToast.t);showToast.t=setTimeout(()=>toast.style.opacity='0',2400);}
 function setProgress(n){progress.style.width=(n/questions.length*100)+'%';}
 function waveBowl(){return `<svg viewBox="0 0 240 145" aria-hidden="true"><ellipse cx="120" cy="125" rx="84" ry="11" fill="#2b4499" opacity=".11"/><path d="M29 42 Q120 71 211 42 L190 111 Q120 148 50 111Z" fill="#2b4499" stroke="#171a26" stroke-width="5"/><path d="M31 46 Q120 77 209 46" fill="none" stroke="#ffbd2b" stroke-width="7" stroke-linecap="round"/><ellipse cx="120" cy="43" rx="90" ry="28" fill="#fffdf8" stroke="#171a26" stroke-width="5"/><ellipse cx="120" cy="39" rx="77" ry="19" fill="#d9a85b"/><g fill="#6e4b37"><circle cx="78" cy="33" r="7"/><circle cx="108" cy="42" r="6"/><circle cx="144" cy="30" r="8"/><circle cx="170" cy="43" r="5"/></g><g fill="#f5d36a"><path d="M84 31q-8-22 5-18q12 9-5 18"/><path d="M130 34q-7-23 8-18q11 9-8 18"/></g><path d="M169 15l37-28" stroke="#171a26" stroke-width="6" stroke-linecap="round"/><path d="M170 15l37-28" stroke="#c1c1c1" stroke-width="2" stroke-linecap="round"/></svg>`;}
-function renderIntro(){setProgress(0);document.getElementById('top-note').textContent='A little breakfast personality test';app.innerHTML=`<section class="screen intro-screen"><div class="eyebrow">GOAT LIFE PRESENTS</div><h1 class="intro-title">Which <span>GOAT</span> are you?</h1><p class="intro-copy">A few taps. One breakfast alter ego. Scratch to meet the character you are.</p><div class="intro-visual"><span class="spark s1">✳</span><span class="spark s2">✦</span><span class="spark s3">✳</span><div class="bowl">${waveBowl()}</div></div><button class="primary" data-action="start">LET’S FIND YOUR GOAT&nbsp; →</button><div class="tiny-note">7 QUESTIONS · NO TYPING · JUST VIBES</div></section>`;window.scrollTo(0,0);}
+function renderIntro(){document.body.classList.add('oats-entry');setProgress(0);document.getElementById('top-note').textContent='';app.innerHTML=`<section class="screen intro-screen oats-entry-screen"><button class="oats-entry-button" data-action="start" type="button" aria-label="Start the GOAT Life quiz"><img src="./assets/goat-oats-entry.webp" alt="GOAT Life Choco-Nut Crunch overnight oats with the product pack and a bowl of oats. Tap to begin." fetchpriority="high" decoding="async" draggable="false"></button></section>`;window.scrollTo(0,0);}
 function renderQuestion(){
+ document.body.classList.remove('oats-entry');
  advancing=false;const q=questions[step],isFlavour=q.id==='flavour';setProgress(step+1);document.getElementById('top-note').textContent='YOUR GOAT IS TAKING SHAPE';
  const optionsHTML=isFlavour
   ? `<div class="flavour-grid">${FLAVOUR_PRODUCTS.map((product,i)=>`<button class="flavour-card${answers.flavour===product.name?' selected':''}" data-option="${i}" type="button" aria-label="Choose ${esc(product.name)}"><span class="flavour-photo"><img src="${product.image}" alt="${esc(product.name)} GOAT Life pack" loading="${i<3?'eager':'lazy'}" decoding="async" onerror="this.hidden=true;this.parentElement.classList.add('image-failed')"><span class="flavour-fallback" aria-hidden="true">GOAT LIFE</span></span><span class="flavour-name">${esc(product.name)}</span><span class="flavour-check" aria-hidden="true">✓</span></button>`).join('')}</div>`
